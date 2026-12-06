@@ -141,7 +141,8 @@ class SaveEditor(tk.Tk):
         self.current_page: str = "presets"
         self.preset_vars: dict[str, tk.BooleanVar] = {}
         self.file_label_var = tk.StringVar(value=I18N.t("no_save"))
-        self.status_var = tk.StringVar(value=I18N.t("status_default"))
+        self._empty_save_hint = "status_default" if sys.platform == "win32" else "msg_open_save_hint"
+        self.status_var = tk.StringVar(value=I18N.t(self._empty_save_hint))
         self.lang_var = tk.StringVar(value=I18N.get_current_lang())
 
         self._drop_wndproc = None
@@ -179,7 +180,7 @@ class SaveEditor(tk.Tk):
             self.file_label_var.set(self.save_path.name if self.save_path else I18N.t("no_save"))
         else:
             self.file_label_var.set(I18N.t("no_save"))
-            self.status_var.set(I18N.t("status_default"))
+            self.status_var.set(I18N.t(self._empty_save_hint))
 
     def _default_save_path(self) -> Path | None:
         if not DEFAULT_SAVE.exists():
@@ -314,7 +315,8 @@ class SaveEditor(tk.Tk):
             btn.bind("<Leave>",    lambda _e, b=btn, k=key: self._nav_hover(b, k, False))
             self.nav_buttons[key] = btn
 
-        ttk.Label(parent, text=I18N.t("drop_hint"),
+        hint = "drop_hint" if sys.platform == "win32" else "open_save_hint"
+        ttk.Label(parent, text=I18N.t(hint),
                   background=BG_ALT, foreground=TEXT_DIM,
                   font=self.small_font, justify="left"
                   ).pack(side="bottom", anchor="w", padx=18, pady=18)
@@ -478,7 +480,7 @@ class SaveEditor(tk.Tk):
         log = apply_presets(self._player_props(), keys)
         self.rebuild_rows()
         msg = "\n".join(log)
-        self.status_var.set(I18N.t("status_default")) # or some generic update
+        self.status_var.set(I18N.t(self._empty_save_hint))
         messagebox.showinfo(I18N.t("msg_presets_applied"), msg + "\n\n" + I18N.t("msg_click_save"))
 
     # ---- table pages ----------------------------------------------------
@@ -566,9 +568,17 @@ class SaveEditor(tk.Tk):
 
     # ---- file ops -------------------------------------------------------
     def open_save(self):
+        initial_dir = ROOT_DIR
+        if sys.platform.startswith("linux"):
+            if self.save_path:
+                initial_dir = self.save_path.parent
+            else:
+                from .proton import find_proton_save_dir
+
+                initial_dir = find_proton_save_dir() or ROOT_DIR
         path = filedialog.askopenfilename(
             title=I18N.t("open"),
-            initialdir=str(ROOT_DIR),
+            initialdir=str(initial_dir),
             filetypes=[(I18N.t("save"), "*.save"), (I18N.t("other"), "*.*")],
         )
         if path:
@@ -1052,7 +1062,6 @@ class SaveEditor(tk.Tk):
     # ---- file drop (Windows shell32 hook) -------------------------------
     def _install_file_drop(self):
         if sys.platform != "win32":
-            self.status_var.set(I18N.t("msg_drag_drop_hint"))
             return
 
         self.update_idletasks()

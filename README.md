@@ -4,7 +4,8 @@ Save editor for **Far Far West**, updated for **Merry Fishmas (v0.4.0.0)**. Supp
 
 ## Download
 
-**[Download the latest release](https://github.com/MonteroYou/FarFarWest-SaveEditor-FearFearWest/releases/latest)** and download the newest ZIP under **Assets**. Extract the ZIP before running the editor; do not run the launcher from inside the ZIP.
+- **Windows:** Download the ZIP under **Assets** on the [latest release](https://github.com/MonteroYou/FarFarWest-SaveEditor-FearFearWest/releases/latest), extract it, and double-click `run_editor.bat`. See [Windows setup](#install-and-use-windows).
+- **Linux or Steam Deck:** See [Linux setup](#install-and-use-linux-and-steam-deck).
 
 ## v11.6 — Give All Fish
 
@@ -52,7 +53,7 @@ The **Currencies** page edits existing, game-created currency records, including
 
 ### Fishing — Give All Fish
 
-Download the [v11.6 — Give All Fish release ZIP](https://github.com/MonteroYou/FarFarWest-SaveEditor-FearFearWest/releases/download/v11.6/FarFarWest_SaveEditor_v11_6_Give_All_Fish.zip), extract it completely, and run `run_editor.bat`.
+Download the [v11.6 — Give All Fish release ZIP](https://github.com/MonteroYou/FarFarWest-SaveEditor-FearFearWest/releases/download/v11.6/FarFarWest_SaveEditor_v11_6_Give_All_Fish.zip), then follow the setup steps for [Windows](#install-and-use-windows) or [Linux and Steam Deck](#install-and-use-linux-and-steam-deck).
 
 **Before you start:** Catch and keep at least one supported fish in-game. A Goldfish or Swordfish of any supported rarity works. Let the game save with that fish still in your inventory, close the game completely, and back up your `SaveGames` folder. The editor uses the existing fish record as a template for adding missing fish.
 
@@ -91,13 +92,44 @@ The preset covers 30 combinations of Angelfish, Goldfish, Swordfish, Pufferfish,
 
 The active file is usually named `<SteamID>.save`. **Back up your entire `SaveGames` folder outside the game's save directory** before editing. Keep your originals and game backups until you have confirmed the changes.
 
+## Install and use (Linux and Steam Deck)
+
+On Steam Deck, switch to **Desktop Mode**. Download the source ZIP from **Code → Download ZIP**, extract it to a writable folder, and open a terminal there.
+
+1. Make sure Python 3.10 or later and Tkinter are installed. On Ubuntu or Debian, run `sudo apt install python3 python3-tk python3-venv`. On other distributions, check whether Tkinter is available with `python3 -c 'import tkinter'` and use your distribution's package manager if it is missing.
+2. Run `sh run_editor.sh`. If Python does not already have `pycryptodome`, the launcher installs it in a local `.venv`. The first run may need an internet connection.
+3. Close the game, back up your `SaveGames` folder, and click **Open** to select your active `<SteamID>.save`. Keep the numeric filename so the editor can read the save.
+
+### Proton save location
+
+The **Open** dialog looks for the Proton save folder in standard Steam, Flatpak, and additional Steam libraries, including SD cards listed by Steam. If it does not find the folder, browse to this path inside the Steam library that holds the game's Proton prefix:
+
+```text
+steamapps/compatdata/3124540/pfx/drive_c/users/steamuser/AppData/Local/FarFarWest/Saved/SaveGames
+```
+
+<details>
+<summary>Using the v11.6 release ZIP on Linux</summary>
+
+That ZIP predates `run_editor.sh`. With Python and Tkinter installed, run these commands from the extracted folder:
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install pycryptodome
+.venv/bin/python save_editor_gui.py
+```
+
+Open your save using the Proton path above.
+
+</details>
+
 ## Troubleshooting
 
 - **Load failed: 'value' after Merry Fishmas:** Update to v11.5 or newer and reopen the save. If it still fails, report the game version and full error text.
 - **Unrecognized save envelope / FFWT footer:** Update to the latest editor and select the file with **Open**. If it still fails, report the game version and full error text.
 - **Game restores a backup or marks the save corrupt:** Use the latest version with FFWT CRC32 support; make sure the game was closed and you're editing the active save.
-- **Editor does not open:** Extract all files and run `py -3 save_editor_gui.py` from a Command Prompt opened in the extracted folder to see the error.
-- **Missing Crypto module:** Run `py -3 -m pip install pycryptodome`.
+- **Editor does not open on Windows:** Extract all files and run `py -3 save_editor_gui.py` from a Command Prompt in the extracted folder to see the error. If it reports a missing Crypto module, run `py -3 -m pip install pycryptodome`.
+- **Editor does not open on Linux:** Run `sh run_editor.sh` from a terminal in the extracted folder to see which prerequisite is missing.
 - **A currency is not listed:** The game may not have created that currency record yet; earn some normally and save once.
 - **Prestige option not working:** Verify Hero progress and select a valid combination spending exactly five tokens. This does not affect weapon prestige.
 

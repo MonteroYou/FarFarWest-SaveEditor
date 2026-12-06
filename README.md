@@ -94,7 +94,7 @@ The active file is usually named `<SteamID>.save`. **Back up your entire `SaveGa
 
 ## Install and use (Linux and Steam Deck)
 
-On Steam Deck, switch to **Desktop Mode**. Download the source ZIP from **Code → Download ZIP**, extract it to a writable folder, and open a terminal there.
+On Steam Deck, switch to **Desktop Mode**. Download the v11.7 or newer ZIP under **Assets** on the [latest release](https://github.com/MonteroYou/FarFarWest-SaveEditor-FearFearWest/releases/latest), extract it to a writable folder, and open a terminal there.
 
 1. Make sure Python 3.10 or later and Tkinter are installed. On Ubuntu or Debian, run `sudo apt install python3 python3-tk python3-venv`. On other distributions, check whether Tkinter is available with `python3 -c 'import tkinter'` and use your distribution's package manager if it is missing.
 2. Run `sh run_editor.sh`. If Python does not already have `pycryptodome`, the launcher installs it in a local `.venv`. The first run may need an internet connection.
@@ -137,6 +137,7 @@ Report bugs through [GitHub Issues](https://github.com/MonteroYou/FarFarWest-Sav
 
 ## Version history
 
+- **v11.7 — Linux Support:** Added a Linux launcher and Proton save-folder discovery for Steam and Steam Deck.
 - **v11.6 — Give All Fish:** Added a preset to top up 39 supported fish entries to five each. Thanks to **@levatanium** for the [original contribution](https://github.com/MonteroYou/FarFarWest-SaveEditor-FearFearWest/pull/8).
 - **v11.5 — Merry Fishmas compatibility:** Fixed the Unreal Engine 5.8 boolean format that caused `Load failed: 'value'`.
 - **v11.4 — Multi-account compatibility:** Recognizes matching per-save identifiers in FFWT v2 footers and four-byte trailers; preserves checksum validation and older format support.

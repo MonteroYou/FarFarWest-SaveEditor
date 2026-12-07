@@ -1,4 +1,4 @@
-# Far Far West Save Editor — Fear Fear West
+# Far Far West Save Editor
 
 Save editor for **Far Far West**, updated for **Merry Fishmas (v0.4.0.0)**. Supports the **Give All Fish** preset, Hero prestige rewards, currency editing, Frost/Cactus magic editing, and the FFWT checksum required for edited saves to load.
 
